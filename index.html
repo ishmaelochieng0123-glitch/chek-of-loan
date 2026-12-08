@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Loan Tracker Card</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div class="loan-card">
+        <!-- Left Column: Financial Overview Dashboard -->
+        <div class="loan-summary">
+            <h2>Personal Loan Summary</h2>
+            <div class="metric-group">
+                <span class="label">Total Principal</span>
+                <span class="value" id="total-amount">$12,000</span>
+            </div>
+            <div class="metric-group">
+                <span class="label">Remaining Balance</span>
+                <span class="value remaining" id="remaining-balance">$12,000</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="progress-text" id="progress-text">0% Paid (0 of 12 Months)</p>
+        </div>
+
+        <!-- Right Column: Interactive Check-off List -->
+        <div class="loan-checklist">
+            <h3>Payment Schedule</h3>
+            <div class="checklist-container" id="checklist-container">
+                <!-- JavaScript injects month items dynamically here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

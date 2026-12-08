@@ -1,0 +1,173 @@
+:root {
+    --bg-color: #f0f4f8;
+    --card-bg: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --primary-color: #2563eb;
+    --accent-success: #10b981;
+    --border-color: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Master Card Grid Structure */
+.loan-card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 800px;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Dashboard Side Panel */
+.loan-summary {
+    background-color: #fafafa;
+    border-right: 1px solid var(--border-color);
+    flex: 1 1 300px;
+    padding: 40px;
+}
+
+.loan-summary h2 {
+    color: var(--text-primary);
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+}
+
+.metric-group {
+    margin-bottom: 24px;
+}
+
+.metric-group .label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.metric-group .value {
+    color: var(--text-primary);
+    font-size: 1.85rem;
+    font-weight: 700;
+}
+
+.metric-group .value.remaining {
+    color: var(--primary-color);
+}
+
+/* Micro-interaction Progress Indicator */
+.progress-container {
+    background-color: var(--border-color);
+    border-radius: 8px;
+    height: 10px;
+    margin-top: 30px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-color: var(--accent-success);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.progress-text {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+/* Interactive Payment List Panel */
+.loan-checklist {
+    flex: 1 1 400px;
+    padding: 40px;
+    background: var(--card-bg);
+}
+
+.loan-checklist h3 {
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    font-size: 1.25rem;
+}
+
+.checklist-container {
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* Track list item state */
+.installment-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+}
+
+.installment-item:hover {
+    border-color: var(--primary-color);
+    background-color: #f8fafc;
+}
+
+.installment-item.checked-off {
+    background-color: #f0fdf4;
+    border-color: var(--accent-success);
+}
+
+.installment-item.checked-off .month-title {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.installment-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Style the native checkbox element */
+.installment-left input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-success);
+    cursor: pointer;
+}
+
+.month-title {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.due-date {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.amount-due {
+    font-weight: 700;
+    color: var(--text-primary);
+}
